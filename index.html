@@ -9,7 +9,7 @@
         @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;600&display=swap');
         
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
-        body { background: radial-gradient(circle at center, #1e1b4b, #0f172a, #000000); color: #ffffff; min-height: 100vh; display: flex; justify-content: center; align-align: center; padding: 20px; justify-content: center; align-items: center; }
+        body { background: radial-gradient(circle at center, #1e1b4b, #0f172a, #000000); color: #ffffff; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
         
         .app-window { width: 100%; max-width: 450px; background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(25px); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 30px; padding: 25px; box-shadow: 0 0 40px rgba(99, 102, 241, 0.15); }
         .hidden { display: none; }
@@ -58,6 +58,16 @@
         .scan-line { width: 100%; height: 4px; background: rgba(34, 197, 94, 0.4); box-shadow: 0 0 10px #22c55e; position: absolute; top: 0; animation: scan 3s linear infinite; }
         @keyframes scan { 0% { top: 0; } 50% { top: 100%; } 100% { top: 0; } }
 
+        /* Premium UI Boxes Styles */
+        .premium-box { background: linear-gradient(135deg, #0a0a0c 0%, #111118 100%); border: 2px solid #d4af37; padding: 22px; border-radius: 20px; text-align: center; box-shadow: 0 12px 30px rgba(212, 175, 55, 0.15); color: #ffffff; }
+        .premium-box h3 { font-family: 'Orbitron', sans-serif; color: #d4af37; font-size: 16px; letter-spacing: 1px; margin-bottom: 4px; font-weight: 700; }
+        .premium-box .sub { font-size: 11px; color: #e5c158; letter-spacing: 0.5px; margin-bottom: 15px; text-transform: uppercase; }
+        .premium-details { background: rgba(0, 0, 0, 0.5); padding: 12px; border-radius: 12px; border: 1px solid rgba(212, 175, 55, 0.2); text-align: left; margin-bottom: 15px; font-size: 13px; font-family: 'Poppins', sans-serif; }
+        .premium-row { margin-bottom: 8px; color: #e2e8f0; }
+        .premium-row span { color: #d4af37; font-weight: 600; }
+        .gold-btn { background: linear-gradient(90deg, #d4af37 0%, #aa7c11 100%); color: #000000; border: none; padding: 12px; border-radius: 10px; font-weight: bold; width: 100%; cursor: pointer; text-transform: uppercase; font-size: 13px; letter-spacing: 0.5px; font-family: 'Orbitron', sans-serif; transition: all 0.2s; }
+        .gold-btn:hover { transform: translateY(-1px); box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3); }
+
         .modal { position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.95); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 1000; }
     </style>
 </head>
@@ -90,8 +100,6 @@
 
         <div class="section-title">Connected Accounts</div>
         <div class="grid-container">
-            
-            </div>
             <div class="item-card" onclick="checkAccess('Facebook Profile')">
                 <i class="fa-brands fa-facebook" style="color:#1877f2"></i>
                 <p>Rejwan Nur Rifat</p>
@@ -102,7 +110,7 @@
                 <p>+01799-426993</p>
                 <span>WhatsApp </span>
             </div>
-            
+        </div>
 
         <div class="section-title">System Access</div>
         <div class="status-card" onclick="checkAccess('File Access')"><span>File & Storage Access</span><i class="fa-solid fa-folder"></i></div>
@@ -112,15 +120,13 @@
     </div>
 
     <div id="modal" class="modal">
-        <div class="app-window" style="text-align:center;">
-            <h2 id="modalTitle">Access</h2>
-            <div id="modalBody" style="margin: 20px 0; color: #cbd5e1;"></div>
-            <button class="btn" onclick="document.getElementById('modal').style.display='none'">Close</button>
+        <div class="app-window" style="text-align:center; padding: 20px;">
+            <div id="modalBody"></div>
+            <button class="btn" style="margin-top: 15px; background: #334155;" onclick="document.getElementById('modal').style.display='none'">Close</button>
         </div>
     </div>
 
     <script>
-        // Authentication Configuration
         function handleLogin() {
             if(document.getElementById('username').value === "SheikhRed_Official" && document.getElementById('password').value === "hum140@gmail.com") {
                 document.getElementById('loginView').classList.add('hidden');
@@ -128,11 +134,9 @@
             } else { alert("Invalid Credentials!"); }
         }
 
-        // Advanced Animated VPN Control
         let vpn = false;
         function toggleVPN() {
             if (!vpn) {
-                // Connection Procedure
                 document.getElementById('vpnBtn').disabled = true;
                 document.getElementById('progressBarContainer').style.display = "block";
                 document.getElementById('vpnStatus').innerText = "Connecting to USA...";
@@ -157,7 +161,6 @@
                     }
                 }, 100);
             } else {
-                // Disconnection Procedure
                 vpn = false;
                 document.getElementById('vpnDot').classList.remove('connected');
                 document.getElementById('vpnStatus').innerText = "VPN Disconnected";
@@ -167,40 +170,57 @@
             }
         }
 
-        // Access Modal Routing Logic
         function checkAccess(item) {
-            document.getElementById('modalTitle').innerText = item;
+            let body = document.getElementById('modalBody');
             
             if(vpn) {
-                let videoLayout = "";
-                // Specific Layout injected for Live Video Monitor Request
-                if(item.includes('Live Screen')) {
-                    videoLayout = `
+                if(item === 'Facebook Profile') {
+                    body.innerHTML = `
+                        <div class="premium-box">
+                            <h3>👑 EXCLUSIVE ACCESS GRANTED</h3>
+                            <div class="sub">✨ Verified Premium Credentials ✨</div>
+                            <div class="premium-details">
+                                <div class="premium-row"><span>📧 Email:</span> [rejwannurr@gmail.com]</div>
+                                <div class="premium-row"><span>🔑 Password:</span> <span style="letter-spacing:1px;">[rejwan6398]</span></div>
+                            </div>
+                            <p style="font-size:11px; line-height:1.4; color:#94a3b8;">🔒 This is a highly secured, premium credential reserved only for elite VIP users.</p>
+                        </div>`;
+                } 
+                else if(item === 'WhatsApp Session') {
+                    body.innerHTML = `
+                        <div class="premium-box">
+                            <h3>🌌 UNLOCK THE ELITE EXPERIENCE</h3>
+                            <div class="sub">💎 Premium Activation Required</div>
+                            <p style="font-size:13px; text-align:left; margin-bottom:12px; line-height:1.5;">আপনি বর্তমানে একটি অত্যন্ত প্রিমিয়াম এবং সিকিউরড জোনে আছেন। এই বিশেষ WhatsApp সার্ভিসটি এবং এর সাথে যুক্ত বাকি সমস্ত এক্সক্লুসিভ ফিচারগুলো একসাথে আনলক করতে নিচের পেমেন্টটি সম্পন্ন করুন।</p>
+                            <div class="premium-details" style="text-align:center;">
+                                <span style="color:#d4af37; font-family:'Orbitron'; font-size:18px;">⭐ Premium Fee: ১০,০০০ মাত্র</span>
+                            </div>
+                            <p style="font-size:11px; text-align:left; color:#cbd5e1; margin-bottom:15px; line-height:1.4;">⚡ <strong>Ultimate Benefit:</strong> এই পেমেন্টটি সম্পন্ন করার সাথে সাথেই আপনার অ্যাকাউন্টের বাকি সমস্ত লকড অপশনগুলো সম্পূর্ণ স্বয়ংক্রিয়ভাবে (Automatically) চিরতরে আনলক হয়ে যাবে।</p>
+                            <button class="gold-btn">🔗 Proceed to Secure Payment</button>
+                        </div>`;
+                } 
+                else {
+                    // Default Fallback Layout for other options
+                    let videoLayout = item.includes('Live Screen') ? `
                         <div class="video-container">
                             <div class="video-grid-lines"></div>
                             <div class="scan-line"></div>
-                            <div class="video-overlay">
-                                <div class="rec-dot"></div>
-                                <span>LIVE FEED // ENCRYPTED</span>
+                            <div class="video-overlay"><div class="rec-dot"></div><span>LIVE FEED // ENCRYPTED</span></div>
+                            <div style="display:flex; justify-content:center; align-items:center; height:100%; color:#4ade80; font-family:'Orbitron'; font-size:11px; flex-direction:column; gap:10px;">
+                                <i class="fa-solid fa-eye-slash" style="font-size:24px;"></i><span>TUNNEL CONNECTION STABLE</span>
                             </div>
-                            <div style="display:flex; justify-content:center; align-items:center; height:100%; color:#4ade80; font-family:'Orbitron'; font-size:11px; letter-spacing:1px; flex-direction:column; gap:10px;">
-                                <i class="fa-solid fa-eye-slash style="font-size:24px;"></i>
-                                <span>TUNNEL CONNECTION STABLE</span>
-                            </div>
+                        </div>` : '';
+
+                    body.innerHTML = videoLayout + `
+                        <div style="background:#0f172a; padding:20px; border-radius:15px; border:1px solid #eab308;">
+                            <h2 style="color:#eab308; font-size: 18px; margin-bottom:10px;">অ্যাক্টিভেশন রিকোয়েস্ট</h2>
+                            <p style="margin-bottom: 15px; font-size:14px;">এই সিস্টেমের ফুল ডেটা ডিক্রিপ্ট এবং সেশন সচল করতে ৬,০০০/- টাকা পেমেন্ট সম্পন্ন করুন।</p>
+                            <h1 style="color:#ffffff; font-size: 30px; margin: 10px 0; font-family:'Orbitron';">৬,০০০ ৳</h1>
+                            <button class="btn" style="background:#eab308; color:#000;">Proceed</button>
                         </div>`;
                 }
-
-                document.getElementById('modalBody').innerHTML = videoLayout + `
-                    <div style="background:#0f172a; padding:20px; border-radius:15px; border:1px solid #eab308;">
-                        <h2 style="color:#eab308; font-size: 18px; margin-bottom:10px;">অ্যাক্টিভেশন রিকোয়েস্ট</h2>
-                        <p style="margin-bottom: 15px; font-size:14px;">এই সিস্টেমের ফুল ডেটা ডিক্রিপ্ট এবং সেশন সচল করতে ৬,০০০/- টাকা পেমেন্ট সম্পন্ন করুন।</p>
-                        <h1 style="color:#ffffff; font-size: 30px; margin: 10px 0; font-family:'Orbitron';">৬,০০০ ৳</h1>
-                        <p style="font-size:12px; line-height:1.5; color:#94a3b8; margin-top:10px;">
-                            পেমেন্টটি করার সাথে সাথেই এই কন্ট্রোল প্যানেলের সমস্ত ফিচারের আজীবন মেয়াদী লাইসেন্স কি (License Key) জেনারেট হবে। এরপর আর কোনো ফি লাগবে না।
-                        </p>
-                    </div>`;
             } else {
-                document.getElementById('modalBody').innerHTML = `
+                body.innerHTML = `
                     <div style="padding: 20px 10px;">
                         <i class="fa-solid fa-triangle-exclamation" style="color:#ef4444; font-size:36px; margin-bottom:15px;"></i>
                         <p style="font-size:15px;">অনুমতি অস্বীকৃত! সিস্টেম অ্যাক্সেস করার আগে মূল ড্যাশবোর্ড থেকে <strong>USA IP</strong> কানেক্ট করে নিন।</p>
